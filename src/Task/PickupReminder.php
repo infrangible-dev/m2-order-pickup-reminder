@@ -46,6 +46,11 @@ class PickupReminder extends Base
     private bool $emptyRun = true;
 
     /**
+     * @var int[]
+     */
+    private array $testedOrderIds = [];
+
+    /**
      * @param File $file
      * @param Registry $registryHelper
      * @param TaskHelper $helper
@@ -101,6 +106,7 @@ class PickupReminder extends Base
     protected function prepare(): void
     {
         $this->emptyRun = true;
+        $this->testedOrderIds = [];
 
         $this->appEmulation->stopEnvironmentEmulation();
     }
@@ -273,6 +279,13 @@ class PickupReminder extends Base
         $number = $this->variables->stringValue($order->getIncrementId());
 
         if ($this->isTest()) {
+            // a real run remembers the mails, so an order with an expired pickup gets no reminder afterwards
+            if (in_array($orderId, $this->testedOrderIds, true)) {
+                return true;
+            }
+
+            $this->testedOrderIds[] = $orderId;
+
             $this->logging->info(sprintf('Would send the mail: %s of the order: %s', $stage, $number));
 
             return true;
