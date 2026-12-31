@@ -54,7 +54,7 @@ class View
     ): void {
         $order = $subject->getOrder();
         $orderId = $this->variables->intValue($order->getId());
-        $storeId = $this->variables->intValue($order->getStoreId());
+        $storeId = (int)$this->variables->stringValueOrDefault($order->getStoreId());
 
         if (! $this->reminderHelper->isEnabled($storeId) ||
             ! $this->authorization->isAllowed(PickedUp::ADMIN_RESOURCE) ||

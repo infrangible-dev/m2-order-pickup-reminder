@@ -52,7 +52,7 @@ class PickedUp extends Action implements HttpGetActionInterface
      */
     public function execute(): Redirect
     {
-        $orderId = $this->variables->intValue($this->getRequest()->getParam('order_id', 0));
+        $orderId = (int)$this->variables->stringValueOrDefault($this->getRequest()->getParam('order_id', 0));
         $order = $this->orderHelper->loadOrder($orderId);
 
         /** @var Redirect $resultRedirect */
