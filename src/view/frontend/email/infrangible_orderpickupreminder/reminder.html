@@ -1,0 +1,39 @@
+<!--
+/**
+ * @author      Andreas Knollmann
+ * @copyright   Copyright (c) 2014-2026 Softwareentwicklung Andreas Knollmann
+ * @license     http://www.opensource.org/licenses/mit-license.php MIT
+ */
+-->
+<!--@subject {{trans "Your order %increment_id is ready for pickup" increment_id=$order.increment_id}} @-->
+<!--@vars {
+"var order.increment_id":"Order Number",
+"var pickup.customer_name":"Customer Name",
+"var pickup.ready_date":"Day on Which the Order Was Ready",
+"var pickup.last_date":"Last Day of the Pickup Period",
+"var pickup.location_name":"Name of the Pickup Location",
+"var pickup.location_address":"Address of the Pickup Location"
+} @-->
+
+{{template config_path="design/email/header_template"}}
+
+<table>
+    <tr class="email-intro">
+        <td>
+            <p class="greeting">{{trans "Hello %customer_name," customer_name=$pickup.customer_name}}</p>
+            <p>{{trans "Your order has been ready for pickup since %ready_date. Please pick it up by %last_date." ready_date=$pickup.ready_date last_date=$pickup.last_date}}</p>
+        </td>
+    </tr>
+    <tr class="email-information">
+        <td>
+            {{depend pickup.location_name}}
+            <p>
+                <strong>{{var pickup.location_name}}</strong><br>
+                {{var pickup.location_address}}
+            </p>
+            {{/depend}}
+        </td>
+    </tr>
+</table>
+
+{{template config_path="design/email/footer_template"}}
