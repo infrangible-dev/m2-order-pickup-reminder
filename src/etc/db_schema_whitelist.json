@@ -1,0 +1,14 @@
+{
+    "infrangible_order_pickup_reminder": {
+        "column": {
+            "order_id": true,
+            "reminded_at": true,
+            "expired_at": true,
+            "picked_up_at": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "INFRANGIBLE_ORDER_PICKUP_REMINDER_ORDER_ID_SALES_ORDER_ENTITY_ID": true
+        }
+    }
+}

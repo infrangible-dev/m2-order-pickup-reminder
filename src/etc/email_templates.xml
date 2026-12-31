@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+
+<!--
+ * @author      Andreas Knollmann
+ * @copyright   Copyright (c) 2014-2026 Softwareentwicklung Andreas Knollmann
+ * @license     http://www.opensource.org/licenses/mit-license.php MIT
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Email:etc/email_templates.xsd">
+    <template id="infrangible_orderpickupreminder_reminder_template" label="Pickup Reminder" file="infrangible_orderpickupreminder/reminder.html" type="html" module="Infrangible_OrderPickupReminder" area="frontend"/>
+    <template id="infrangible_orderpickupreminder_expired_template" label="Order Not Picked Up" file="infrangible_orderpickupreminder/expired.html" type="html" module="Infrangible_OrderPickupReminder" area="frontend"/>
+    <template id="infrangible_orderpickupreminder_expired_store_template" label="Order Not Picked Up (Store)" file="infrangible_orderpickupreminder/expired_store.html" type="html" module="Infrangible_OrderPickupReminder" area="frontend"/>
+</config>

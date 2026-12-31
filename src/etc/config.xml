@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+
+<!--
+ * @author      Andreas Knollmann
+ * @copyright   Copyright (c) 2014-2026 Softwareentwicklung Andreas Knollmann
+ * @license     http://www.opensource.org/licenses/mit-license.php MIT
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <infrangible_orderpickupreminder>
+            <general>
+                <enabled>0</enabled>
+                <shipping_methods>instore_pickup</shipping_methods>
+                <sender>general</sender>
+            </general>
+            <reminder>
+                <days>3</days>
+                <template>infrangible_orderpickupreminder_reminder_template</template>
+            </reminder>
+            <expired>
+                <days>7</days>
+                <template>infrangible_orderpickupreminder_expired_template</template>
+                <store_template>infrangible_orderpickupreminder_expired_store_template</store_template>
+            </expired>
+        </infrangible_orderpickupreminder>
+    </default>
+</config>
